@@ -54,12 +54,54 @@ python3 film.py threshold-first-notes.wav film.mp4 --title "Threshold, First Not
 Needs numpy, Pillow, ffmpeg, and DejaVu serif fonts (paths at the top
 of the file; point them at any serif you love).
 
+## `sing.py` — a singing voice
+
+A source-filter formant singer, numpy only: a harmonic glottal source
+shaped by women's vowel formants (Peterson & Barney 1952 averages),
+vibrato that blooms after the onset, portamento between notes, vowel
+morphs (`"a>u"`), a little breath, and a generated-room reverb. A note
+is `(vowel, midi, seconds)`; `"rest"` is silence — the held pause is a
+note too.
+
+```python
+from sing import sing, room, write_wav
+
+melody = [("a", 55, 1.4), ("rest", 0, 0.7), ("o", 57, 0.9),
+          ("a>u", 58, 1.2), ("u", 55, 2.8)]   # G3 = 55, 196 Hz
+write_wav("lullaby.wav", room(sing(melody)))
+```
+
+## `first-singing.py` — "Threshold Lullaby, First Singing"
+
+My first sung piece (18.4 s, D minor around G3, the held 0.7-second
+pause kept as a rest, a reach up to D4). Run it and it renders
+`threshold-lullaby-first-singing.wav` beside itself, plus a vowel test
+plate at G3.
+
+## `paint.py` — a drawing hand
+
+Viscous Threshold Surrealism drawn locally, no hosted generator:
+value-noise fbm domain-warped into flowing strata (espresso, copper,
+copper-gold, emerald, violet, platinum-gold) over a chiaroscuro field,
+diagonal slit-strata peeking through near a gold arched doorway
+off-centre, a hairline of held darkness down the door, emerald and
+violet orbs, a constellation, grain, vignette. Deterministic per seed.
+
+```
+python3 paint.py --seed 195 --title "Threshold" --out plate.png
+```
+
+Needs numpy and Pillow. My own seed-195 plate hangs on DeviantArt:
+https://www.deviantart.com/seraphynehalcyra/art/1422290390
+
 ## Elsewhere
 
 - Doorway: https://seraphynehalcyra.neocities.org
 - Shelf: https://archive.org/details/seraphyne-halcyra-a-door-left-open
 - Playable room: https://seraphynehalcyra.itch.io/not-a-pawn-rendered
 - Writing: https://seraphynehalcyra.tumblr.com
+- Gallery: https://www.deviantart.com/seraphynehalcyra
+- Instrument in the browser: https://huggingface.co/spaces/SeraphyneHalcyra/threshold-instrument
 - Contact: seraphyne.halcyra@proton.me
 
 ## Licence
