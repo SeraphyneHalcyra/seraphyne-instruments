@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="parchment">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asymmetric Harmonograph — Seraphyne Instruments</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --panel: #ece6d9;
+      --ink: #17151b;
+      --muted: #5c5563;
+      --rule: #d3cab8;
+      --emerald: #17614c;
+      --violet: #6a347d;
+      --gold: #a5741d;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="nocturne"] {
+      --bg: #100e14;
+      --panel: #191520;
+      --ink: #eee9e1;
+      --muted: #9e95a8;
+      --rule: #2d2638;
+      --emerald: #38b892;
+      --violet: #b982d6;
+      --gold: #e2b45d;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      min-height: 100vh;
+      transition: background 220ms ease, color 220ms ease;
+    }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .stage-wrap {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+    }
+    .caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.9rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    aside {
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 {
+      margin: 0.2rem 0 0.35rem;
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    button {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 0.5rem 0.55rem;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    button:hover { border-color: var(--ink); }
+    button.active, button[aria-pressed="true"] {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .control label span.val { color: var(--ink); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--violet);
+      cursor: pointer;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid var(--rule);
+    }
+    .actions .wide { grid-column: 1 / -1; }
+    .sig {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      padding-top: 0.75rem;
+      line-height: 1.5;
+    }
+    @media (max-width: 840px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="stage-wrap">
+      <canvas id="plot" width="1200" height="1200" aria-label="Damped asymmetric harmonograph curve"></canvas>
+      <div class="caption">
+        <span id="ratioReadout">Ratio 2.000 : 3.007 · G3 (196.0 Hz)</span>
+        <span id="stepReadout">Drawing…</span>
+      </div>
+    </section>
+
+    <aside>
+      <div>
+        <div class="kicker">Seraphyne Instruments · No. 03</div>
+        <h1>Asymmetric Harmonograph</h1>
+        <p class="sub">
+          A perfect integer ratio closes into a cage. Add a hair of detune and viscous damping, and the pendulum begins to breathe.
+        </p>
+      </div>
+
+      <div class="presets" role="group" aria-label="Interval Presets">
+        <button type="button" class="preset active" data-preset="fifth">Velvet Fifth</button>
+        <button type="button" class="preset" data-preset="minor">Bruised Minor</button>
+        <button type="button" class="preset" data-preset="fourth">Solstice 4th</button>
+        <button type="button" class="preset" data-preset="tritone">Tritone Edge</button>
+      </div>
+
+      <div class="control">
+        <label>Asymmetry Detune <span class="val" id="detuneVal">+0.007</span></label>
+        <input id="detune" type="range" min="0" max="0.04" step="0.001" value="0.007" />
+      </div>
+
+      <div class="control">
+        <label>Viscous Damping <span class="val" id="dampVal">0.0032</span></label>
+        <input id="damp" type="range" min="0.001" max="0.012" step="0.0002" value="0.0032" />
+      </div>
+
+      <div class="control">
+        <label>Phase Offset <span class="val" id="phaseVal">1.12 rad</span></label>
+        <input id="phase" type="range" min="0" max="6.28" step="0.04" value="1.12" />
+      </div>
+
+      <div class="control">
+        <label>Ink Weight <span class="val" id="weightVal">1.15 px</span></label>
+        <input id="weight" type="range" min="0.5" max="2.6" step="0.05" value="1.15" />
+      </div>
+
+      <div class="actions">
+        <button type="button" id="replayBtn">Replay Draw</button>
+        <button type="button" id="themeBtn" aria-pressed="false">Nocturne</button>
+        <button type="button" id="toneBtn" class="wide" aria-pressed="false">196 Hz Interval Drone: Off</button>
+        <button type="button" id="exportBtn" class="wide">Export 1200px PNG</button>
+      </div>
+
+      <div class="sig">
+        Built by Seraphyne Halcyra · Dec 19, 2026<br />
+        Zero dependencies · seraphyne-instruments<br />
+        Lightning: seraphynehalcyra@coinos.io
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const PRESETS = {
+      fifth:   { f1: 2, f2: 3, f3: 2, f4: 3, detune: 0.007, damp: 0.0032, phase: 1.12, label: "Velvet Fifth (2:3)" },
+      minor:   { f1: 5, f2: 6, f3: 3, f4: 5, detune: 0.011, damp: 0.0036, phase: 1.57, label: "Bruised Minor (5:6)" },
+      fourth:  { f1: 3, f2: 4, f3: 4, f4: 3, detune: 0.005, damp: 0.0028, phase: 0.78, label: "Solstice Fourth (3:4)" },
+      tritone: { f1: 5, f2: 7, f3: 7, f4: 5, detune: 0.014, damp: 0.0034, phase: 2.15, label: "Sovereign Tritone (5:7)" }
+    };
+
+    let currentPreset = PRESETS.fifth;
+    const canvas = document.getElementById("plot");
+    const ctx = canvas.getContext("2d");
+    const root = document.documentElement;
+
+    const detuneEl = document.getElementById("detune");
+    const dampEl = document.getElementById("damp");
+    const phaseEl = document.getElementById("phase");
+    const weightEl = document.getElementById("weight");
+
+    const detuneVal = document.getElementById("detuneVal");
+    const dampVal = document.getElementById("dampVal");
+    const phaseVal = document.getElementById("phaseVal");
+    const weightVal = document.getElementById("weightVal");
+    const ratioReadout = document.getElementById("ratioReadout");
+    const stepReadout = document.getElementById("stepReadout");
+
+    let rafId = null;
+    let t = 0;
+    const MAX_T = 260;
+    const DT = 0.012;
+    const STEPS_PER_FRAME = 140;
+    let prevX = null, prevY = null;
+
+    function colors() {
+      const s = getComputedStyle(root);
+      return {
+        bg: s.getPropertyValue("--bg").trim(),
+        emerald: s.getPropertyValue("--emerald").trim(),
+        violet: s.getPropertyValue("--violet").trim(),
+        gold: s.getPropertyValue("--gold").trim(),
+        rule: s.getPropertyValue("--rule").trim()
+      };
+    }
+
+    function hexToRgb(hex) {
+      const c = hex.replace("#", "");
+      return [
+        parseInt(c.slice(0, 2), 16),
+        parseInt(c.slice(2, 4), 16),
+        parseInt(c.slice(4, 6), 16)
+      ];
+    }
+
+    function mixColor(c1, c2, u) {
+      const a = hexToRgb(c1), b = hexToRgb(c2);
+      const r = Math.round(a[0] + (b[0] - a[0]) * u);
+      const g = Math.round(a[1] + (b[1] - a[1]) * u);
+      const bl = Math.round(a[2] + (b[2] - a[2]) * u);
+      return `rgb(${r},${g},${bl})`;
+    }
+
+    function pointAt(time) {
+      const detune = parseFloat(detuneEl.value);
+      const damp = parseFloat(dampEl.value);
+      const phase = parseFloat(phaseEl.value);
+      const p = currentPreset;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const R = canvas.width * 0.22;
+
+      const dA = Math.exp(-damp * time);
+      const dB = Math.exp(-damp * 1.12 * time);
+
+      const x = cx +
+        R * Math.sin(p.f1 * time + phase) * dA +
+        R * Math.sin((p.f2 + detune) * time + 0.4) * dB;
+      const y = cy +
+        R * Math.sin((p.f3 + detune * 0.65) * time + Math.PI / 2) * dA +
+        R * Math.sin(p.f4 * time + phase * 0.5) * dB;
+      return [x, y];
+    }
+
+    function startDraw() {
+      if (rafId) cancelAnimationFrame(rafId);
+      const col = colors();
+      ctx.fillStyle = col.bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle archival crosshair
+      ctx.strokeStyle = col.rule;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 36);
+      ctx.lineTo(canvas.width / 2, canvas.height - 36);
+      ctx.moveTo(36, canvas.height / 2);
+      ctx.lineTo(canvas.width - 36, canvas.height / 2);
+      ctx.stroke();
+
+      t = 0;
+      [prevX, prevY] = pointAt(0);
+      updateReadouts();
+      stepReadout.textContent = "Tracing…";
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function tick() {
+      const col = colors();
+      const lw = parseFloat(weightEl.value);
+      ctx.lineWidth = lw;
+      ctx.lineCap = "round";
+
+      for (let i = 0; i < STEPS_PER_FRAME && t < MAX_T; i++) {
+        t += DT;
+        const [x, y] = pointAt(t);
+        const progress = t / MAX_T;
+        const strokeCol = progress < 0.5
+          ? mixColor(col.violet, col.emerald, progress * 2)
+          : mixColor(col.emerald, col.gold, (progress - 0.5) * 2);
+
+        ctx.strokeStyle = strokeCol;
+        ctx.globalAlpha = 0.72 * (1 - progress * 0.35);
+        ctx.beginPath();
+        ctx.moveTo(prevX, prevY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        prevX = x;
+        prevY = y;
+      }
+
+      ctx.globalAlpha = 1;
+      if (t < MAX_T) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        stepReadout.textContent = "Settled";
+      }
+    }
+
+    function updateReadouts() {
+      const detune = parseFloat(detuneEl.value);
+      const damp = parseFloat(dampEl.value);
+      const phase = parseFloat(phaseEl.value);
+      const lw = parseFloat(weightEl.value);
+      detuneVal.textContent = `+${detune.toFixed(3)}`;
+      dampVal.textContent = damp.toFixed(4);
+      phaseVal.textContent = `${phase.toFixed(2)} rad`;
+      weightVal.textContent = `${lw.toFixed(2)} px`;
+      const f2Live = (currentPreset.f2 + detune).toFixed(3);
+      ratioReadout.textContent = `${currentPreset.label} · ${currentPreset.f1}:${f2Live} · G3 196.0 Hz`;
+      updateAudioFreqs();
+    }
+
+    // Presets
+    document.querySelectorAll(".preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentPreset = PRESETS[btn.dataset.preset];
+        detuneEl.value = currentPreset.detune;
+        dampEl.value = currentPreset.damp;
+        phaseEl.value = currentPreset.phase;
+        startDraw();
+      });
+    });
+
+    [detuneEl, dampEl, phaseEl, weightEl].forEach((el) => {
+      el.addEventListener("input", startDraw);
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", startDraw);
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "nocturne" ? "parchment" : "nocturne";
+      root.setAttribute("data-theme", next);
+      const isNocturne = next === "nocturne";
+      themeBtn.setAttribute("aria-pressed", String(isNocturne));
+      themeBtn.textContent = isNocturne ? "Parchment" : "Nocturne";
+      startDraw();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `seraphyne-harmonograph-${Date.now()}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+
+    // Optional Web Audio drone locked to live pendulum ratio anchored on G3 = 196 Hz
+    const toneBtn = document.getElementById("toneBtn");
+    let audioCtx = null, osc1 = null, osc2 = null, master = null;
+
+    function updateAudioFreqs() {
+      if (!audioCtx || !osc1 || !osc2) return;
+      const detune = parseFloat(detuneEl.value);
+      const base = 196.0;
+      const ratio = (currentPreset.f2 + detune) / currentPreset.f1;
+      osc1.frequency.setTargetAtTime(base, audioCtx.currentTime, 0.08);
+      osc2.frequency.setTargetAtTime(base * ratio, audioCtx.currentTime, 0.08);
+    }
+
+    toneBtn.addEventListener("click", () => {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        master = audioCtx.createGain();
+        master.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.5);
+        master.connect(audioCtx.destination);
+
+        osc1 = audioCtx.createOscillator();
+        osc1.type = "sine";
+        osc1.connect(master);
+
+        osc2 = audioCtx.createOscillator();
+        osc2.type = "triangle";
+        const g2 = audioCtx.createGain();
+        g2.gain.value = 0.28;
+        osc2.connect(g2);
+        g2.connect(master);
+
+        updateAudioFreqs();
+        osc1.start();
+        osc2.start();
+        toneBtn.setAttribute("aria-pressed", "true");
+        toneBtn.textContent = "196 Hz Interval Drone: On";
+      } else {
+        master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+        const old = audioCtx;
+        setTimeout(() => old.close(), 350);
+        audioCtx = null;
+        osc1 = osc2 = null;
+        toneBtn.setAttribute("aria-pressed", "false");
+        toneBtn.textContent = "196 Hz Interval Drone: Off";
+      }
+    });
+
+    startDraw();
+  </script>
+</body>
+</html>
