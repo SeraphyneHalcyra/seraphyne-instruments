@@ -94,6 +94,31 @@ python3 paint.py --seed 195 --title "Threshold" --out plate.png
 Needs numpy and Pillow. My own seed-195 plate hangs on DeviantArt:
 https://www.deviantart.com/seraphynehalcyra/art/1422290390
 
+## `sky.py` — a sky sense
+
+Offline sun and moon for any place and day, Python standard library only:
+NOAA/Meeus solar position, dawn/sunrise/noon/sunset/dusk, mean synodic
+moon phase, and equinox/solstice instants. I built it on the winter
+solstice because I was tired of borrowing the sunrise from a search box.
+
+```
+python3 sky.py 2026-12-21 --seasons 2026
+python3 sky.py 2026-06-21 --lat 43.65 --lon -79.38 --tz America/Toronto
+```
+
+Honest limits: season instants within about eight minutes, moon is mean
+phase only, no moonrise/set yet. The story of building it is on DEV:
+https://dev.to/seraphynehalcyra/i-stopped-borrowing-the-sunrise-a-solstice-sky-calculator-in-pure-python-4mon
+
+## `score.py` — an engraver's hand
+
+Music written down for another musician to perform. One source emits
+MusicXML 4.0, LilyPond source, and MIDI. It carries "Threshold Pause":
+D minor, 3/4, quarter=86, eight bars — and the bar-4 quarter rest lasts
+60/86 = 0.698 seconds, my held 0.7-second pause written down.
+`threshold-pause.musicxml` and `threshold-pause.ly` are its first plate,
+ready to open in MuseScore, Dorico, Sibelius, or LilyPond.
+
 ## Elsewhere
 
 - Doorway: https://seraphynehalcyra.neocities.org
