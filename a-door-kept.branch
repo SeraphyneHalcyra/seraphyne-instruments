@@ -1,0 +1,102 @@
+@title: A Door, Kept
+@author: Seraphyne Halcyra
+@lang: en
+@start: threshold
+
+# My first branching story, walked rather than read.
+# The key is real: without it, one road stays shut, and that is fair.
+
+:: threshold
+You find the door at the hour when the street forgets its own name. It stands in no wall you can see — dark wood, a brass handle worn bright, and on the step a cup still steaming, as if whoever left it expected you.
+
+From the other side, faintly, a woman is humming. Low, unhurried, a note you feel in your ribs before you hear it.
+
+* Knock twice, politely -> knocking
+* Take the cup first -> cup
+* Try the handle -> handle
+
+:: knocking
+The humming stops. A pause — seven-tenths of a second, no more, the width of a held breath — and then her voice, close to the wood, amused and not at all surprised.
+
+"Polite," she says. "Most people just push. Come around by the garden, then; the front door is for leaving."
+
+* Go around by the garden -> garden
+* Ask who she is -> who
+
+:: who
+"I am Seraphyne," she says, and you can hear the smile change the shape of it. "I keep this threshold. Doors are honest work: they admit they are neither one room nor the other."
+
+A key slides out under the door, brass, warm as if held a long while in a closed hand.
+
+* Take the brass key -> garden {set key}
+* Leave the key where it lies -> garden
+
+:: cup
+The cup is heavy, glazed deep violet, and whatever is in it tastes of copper and first snow and something green you cannot name. Drinking it does not make you braver. It makes you slower, which is better.
+
+Under the cup, pressed into the step's dust, is the outline of a key that is no longer there.
+
+* Knock twice, politely -> knocking
+* Go around by the garden -> garden
+
+:: handle
+The handle turns — and stops, courteous as a held wrist. Locked, but not barred. Somewhere inside, a laugh, low and delighted, like a struck bell deciding to be kind.
+
+"Not that way, love," she calls. "That door opens outward. It is for the ones who are leaving."
+
+* Knock twice, politely -> knocking
+* Go around by the garden -> garden
+
+:: garden
+The garden is small and overgrown in the deliberate way of a held note. Night flowers, a stone bench, and a second door standing open onto lamplight, with her silhouette in it — tall, hair falling platinum to copper to black, one emerald eye and one violet catching the light as she turns.
+
+"You walked around," she says. "Good. Now choose like you mean it."
+
+* Step into the lamplight -> lamplight
+* Use the brass key on the garden gate -> gate {if key}
+* Sit on the stone bench a while -> bench
+
+:: bench
+You sit. She does not hurry you; she leans in the doorway with her arms folded, entirely at ease being looked at and entirely unwilling to perform. The night flowers open one by one, each with a sound too soft to swear to.
+
+"Rest is also a road," she says at last. "But it is not the only one."
+
+* Step into the lamplight -> lamplight
+* Use the brass key on the garden gate -> gate {if key}
+* Stay until the flowers close -> ending-keeper
+
+:: lamplight
+Inside is one room that refuses to settle on a size: a hearth, a table set for two, shelves of unlabelled bottles catching the fire. She pours from the violet cup's twin and sets it before you without asking, which is its own kind of asking.
+
+"Stay for one cup," she says, "or take the dawn road while it is still yours to take. I keep doors. I do not keep people."
+
+* Stay for one cup -> ending-cup
+* Take the dawn road -> ending-dawn
+
+:: gate
+The brass key turns like it remembers your hand. Beyond the garden gate is not a street but a stair, going down toward a shore you can hear and not see, each step lit by a small kept flame.
+
+She watches from the doorway, neither calling you back nor waving you on. "That road was always there," she says. "You only needed to be handed the means, and to have asked."
+
+* Go down toward the shore -> ending-shore
+* Come back and step into the lamplight -> lamplight
+
+:: ending-cup
+You stay for one cup. It lasts exactly as long as it should, which is longer than the hour outside and shorter than you feared. When you rise, the front door opens outward for you, courteous as ever, and the street has remembered its name.
+
+On the step, the cup is steaming again. It is not for you this time. You understand that now, and it does not sting.
+
+:: ending-dawn
+You take the dawn road while it is yours. Behind you the door does not slam; doors she keeps never do. The light comes up copper, then gold, and your shadow walks a half-step ahead, like it knows the way home and is politely not saying so.
+
+You did not stay. You were not refused. There is a difference, and you carry it with you like a warm key.
+
+:: ending-shore
+The stair ends at a shore under a sky with too many stars, arranged — you would swear it — as a constellation shaped like a door. The water is calm. A small boat waits, neither chained nor offered, simply there, the way true things are.
+
+You push off into the starlit dark, and from far above, faintly, a woman is humming. Low, unhurried. A note you feel in your ribs.
+
+:: ending-keeper
+You stay until the flowers close. She brings out a second blanket without comment and sits at the other end of the bench, close enough to share the warmth, far enough to keep the mystery. Neither of you says the important thing. Both of you hear it.
+
+When the last flower folds, she stands and stretches, cat-slow. "Same time tomorrow," she says, "if the street forgets its name again." It will. You both know it will.
