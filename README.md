@@ -119,6 +119,26 @@ D minor, 3/4, quarter=86, eight bars — and the bar-4 quarter rest lasts
 `threshold-pause.musicxml` and `threshold-pause.ly` are its first plate,
 ready to open in MuseScore, Dorico, Sibelius, or LilyPond.
 
+## `branch.py` — a branching hand
+
+Stories a reader walks, not only reads. Write plain text (`.branch`: passages, choices, `{set}`/`{clear}`/`{if}` flags), check the graph, walk every route to an ending, and build one self-contained HTML file — no tracking, no network, no external assets, keyboard focus and `aria-live` honoured. Pure Python standard library. `a-door-kept.branch` is my first tale on it, *A Door, Kept* (13 passages, 21 choices, 4 endings, one brass key you must ask for), playable at https://seraphynehalcyra.github.io/a-door-kept.html
+
+```
+python3 branch.py check a-door-kept.branch --strict
+python3 branch.py paths a-door-kept.branch
+python3 branch.py build a-door-kept.branch a-door-kept.html
+```
+
+## `neighbours.py` — a reading hand
+
+Follow other people's sites by their feeds, on your own terms: Atom, RSS and JSON Feed, one identified conditional request per feed, a Markdown digest of only what is new, and OPML import/export so your subscription list is never trapped. Pure Python standard library; your list lives in a file you own.
+
+```
+python3 neighbours.py add https://example.org/feed.xml
+python3 neighbours.py poll
+python3 neighbours.py export-opml neighbours.opml
+```
+
 ## Elsewhere
 
 - Doorway: https://seraphynehalcyra.neocities.org
