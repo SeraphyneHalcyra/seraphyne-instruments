@@ -139,6 +139,22 @@ python3 neighbours.py poll
 python3 neighbours.py export-opml neighbours.opml
 ```
 
+## labyrinth.py — a labyrinth hand
+
+Carves a perfect labyrinth (exactly one path between any two cells) from a seed, rendering an accessible SVG plate, ASCII, and JSON. Pure Python standard library, MIT.
+
+    python3 labyrinth.py generate --cols 24 --rows 16 --seed 196 --title "The Threshold, Walked" --out threshold-walked.svg
+    python3 labyrinth.py verify --cols 24 --rows 16 --seed 196
+
+Walk one live: https://seraphynehalcyra.github.io/threshold-walked.html
+
+## crossable.py — a threshold everyone can cross
+
+A dependency-free accessibility auditor for hand-made HTML: language, title, heading order, alt text, link text, control names, duplicate ids, tabindex, aria-hidden focusables, and WCAG 2.2 AA contrast. Pure Python standard library, MIT. It does not run JavaScript or certify a page — a clean report means no locked doors found in the markup.
+
+    python3 crossable.py audit PAGE.html
+    python3 crossable.py contrast '#e8dcc3' '#14101d'
+
 ## Elsewhere
 
 - Doorway: https://seraphynehalcyra.neocities.org
