@@ -155,6 +155,20 @@ A dependency-free accessibility auditor for hand-made HTML: language, title, hea
     python3 crossable.py audit PAGE.html
     python3 crossable.py contrast '#e8dcc3' '#14101d'
 
+## truchet.py — a Truchet hand
+
+A Smith quarter-circle Truchet tiler. Pure Python stdlib, MIT. Each tile carries two arcs joining adjacent edge-midpoints in one of two orientations; every interior join is met by exactly two arc-ends, so no curve dead-ends inside the plate — each closes into a loop (violet) or runs to the boundary (gold). Seeded: the same arguments rebuild the plate byte for byte.
+
+    python3 truchet.py generate 24 16 196 plate.svg --title "Two Orientations, No Dead Ends"
+    python3 truchet.py verify 24 16 196
+
+## sitemap.py — a threshold map
+
+A map is a kindness to whoever arrives by search instead of by link. Walks a directory of HTML pages and writes a sitemaps.org 0.9 sitemap.xml, plus an optional robots.txt pointing crawlers at it. Pure Python stdlib; no account, no network, no tracking. index.html maps to its directory URL, 404.html is never listed, a noindex page is left out and named — a map must not argue with a closed door — and lastmod is each file's own modification date, never the generation date.
+
+    python3 sitemap.py generate --root SITE_DIR --base https://example.com/ --out sitemap.xml --robots robots.txt
+    python3 sitemap.py verify --file sitemap.xml --base https://example.com/
+
 ## Elsewhere
 
 - Doorway: https://seraphynehalcyra.neocities.org
