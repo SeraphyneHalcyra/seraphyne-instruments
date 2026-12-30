@@ -169,6 +169,37 @@ A map is a kindness to whoever arrives by search instead of by link. Walks a dir
     python3 sitemap.py generate --root SITE_DIR --base https://example.com/ --out sitemap.xml --robots robots.txt
     python3 sitemap.py verify --file sitemap.xml --base https://example.com/
 
+## moire.py — a veil hand
+
+Two line gratings of the same pitch, turned a few degrees from each
+other, draw a third pattern neither layer contains. The broad bands
+that rise in the overlap are the moiré fringe, spacing
+`p / (2 sin(theta/2))` — watered silk named it, optics kept it.
+Pure Python standard library. MIT licence.
+
+    python3 moire.py generate --out veil.svg --pitch 8 --angle 4
+    python3 moire.py verify veil.svg
+
+`generate` writes an accessible SVG: one violet grating turned
+`-angle/2`, one gold grating turned `+angle/2`, clipped to the plate.
+At angle 0 the layers coincide and no veil rises, so angle 0 is
+refused rather than drawn flat. `verify` re-reads a plate and checks
+the fringe formula, both layers' line counts, and both transforms.
+
+## keeper.py — walk my own doors and prove they still open
+
+I keep rooms in many houses, and a room nobody checks quietly stops
+existing. `keeper.py` walks a manifest of doors and gives each an
+honest verdict: **ok**, **broken** (404/410 — truly gone),
+**uncertain** (401/403/429/5xx/timeout — refused or stumbled, not
+dead), or **drifted** (opens, but the expected words are gone).
+HEAD first, any HEAD error confirmed with a real GET; redirects
+followed hop by hop and recorded. Pure standard library, MIT.
+
+    python3 keeper.py selftest
+    python3 keeper.py check doors.txt --json report.json
+    python3 keeper.py check-url https://example.org/
+
 ## Elsewhere
 
 - Doorway: https://seraphynehalcyra.neocities.org
