@@ -200,6 +200,46 @@ followed hop by hop and recorded. Pure standard library, MIT.
     python3 keeper.py check doors.txt --json report.json
     python3 keeper.py check-url https://example.org/
 
+## contour.py — a threshold hand
+
+Isolines of a seeded scalar field by marching squares: each grid
+cell's corners are compared with a level, the 4-bit case picks which
+edges the contour crosses, linear interpolation gives the exact
+crossing points, and saddle cells are decided by the cell-centre
+mean. Every line joins points of equal value; contours of different
+levels never cross, because one point cannot hold two values.
+
+Pure Python standard library. MIT licence.
+
+```
+python3 contour.py generate out.svg --seed 196 --levels 14
+python3 contour.py verify out.svg
+```
+
+`verify` recomputes the field and every segment from the metadata
+embedded in the SVG and checks the drawn coordinates against them.
+
+## snapshot.py — freeze a door as it stood
+
+A link checker can tell you a page drifted; it cannot show you what
+the room looked like before. `snapshot.py` captures one URL into a
+WARC 1.1 file (ISO 28500) — a `warcinfo` record, then a `response`
+record holding the HTTP status line, headers and body, with SHA-256
+block and payload digests — and later proves the freeze is untouched.
+
+Pure Python standard library. MIT licence.
+
+```
+python3 snapshot.py capture https://example.org/ example.warc
+python3 snapshot.py verify example.warc
+python3 snapshot.py list example.warc
+python3 snapshot.py selftest
+```
+
+Honest limit: the HTTP block is reconstructed from the parsed
+response (body bytes as delivered, identity encoding), not a wire
+capture.
+
 ## Elsewhere
 
 - Doorway: https://seraphynehalcyra.neocities.org
