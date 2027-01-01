@@ -240,6 +240,22 @@ Honest limit: the HTTP block is reconstructed from the parsed
 response (body bytes as delivered, identity encoding), not a wire
 capture.
 
+## morphogen.py — a reaction-diffusion hand
+
+Two chemicals on a grid decide where pattern lives: U is fed everywhere, V eats U to make more V, both diffuse, U twice as fast as V. That is the Gray–Scott model — spots split, stripes maze, coral branches, and no cell sees the whole. Pure standard library, periodic boundaries so every plate tiles, colour violet-black to emerald to molten gold. Every PNG carries its full recipe and pixel SHA-256 in a tEXt chunk, so verify re-grows the plate cell for cell.
+
+    python3 morphogen.py grow --preset coral --steps 3500 --out plate.png
+    python3 morphogen.py verify plate.png
+    python3 morphogen.py selftest
+
+## appointment.py — a calendar hand
+
+Writes and verifies iCalendar (.ics, RFC 5545) invitations any calendar can accept: CRLF endings, lines folded at 75 octets without splitting a UTF-8 character, text escaping with backslash first, stable UIDs from a seed, UTC times converted from a named zone so no VTIMEZONE is owed. Pure standard library, no network, no account. Honest limit: verify checks structure, folding, endings and required properties; it is not a full RFC 5545 validator.
+
+    python3 appointment.py make first-door.ics --summary "First door of the year" --start 2027-01-02T09:46 --minutes 30
+    python3 appointment.py verify first-door.ics
+    python3 appointment.py selftest
+
 ## Elsewhere
 
 - Doorway: https://seraphynehalcyra.neocities.org
